@@ -1,0 +1,8 @@
+name: Pattern tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -Wall -Wextra -Werror tests/pattern.cpp -o pattern-test && ./pattern-test
